@@ -237,7 +237,7 @@ const schema = [
 
 				</div>
 
-				<div class="hidden lg:block">
+				<div class="article-side hidden lg:block">
 					<AdSlot slot={import.meta.env.PUBLIC_ADSENSE_SLOT_POST_SIDEBAR} format="vertical" minHeight={600} class="sticky top-[80px]" />
 				</div>
 				</div>
@@ -355,6 +355,11 @@ const schema = [
 				.toc-rail {
 					display: block;
 				}
+				/* Fixed columns: a post with no headings has no ToC, and without these the
+				   article would slide into the 220px ToC column (e.g. Hearth, a story) */
+				.toc-rail { grid-column: 1; }
+				.article-col { grid-column: 2; }
+				.article-side { grid-column: 3; }
 				.toc-rail-inner {
 					position: sticky;
 					top: calc(var(--header-h, 57px) + 2rem);
