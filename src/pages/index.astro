@@ -81,7 +81,7 @@ const alsoLike = rank('views').filter((p) => !featured.includes(p)).slice(0, 3);
 		{heroBook && <BookHero book={heroBook} />}
 		<NewsletterBar />
 
-		<main class="home">
+		<main id="main" class="home">
 			<!-- Left: books -->
 			<aside class="order-2 lg:order-1">
 				<!-- Sticky on desktop: stays in view under the header while the page scrolls -->

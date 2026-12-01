@@ -19,7 +19,7 @@
 */
 
 @theme {
-  --color-brand-teal: hsl(182 60% 35%); /* #248B8F */
+  --color-brand-teal: hsl(182 60% 31%); /* #207B7E (was 35%/#248B8F; darkened so text passes 4.5:1) */
   --color-brand-teal-light: hsl(182 60% 40%);
   --color-brand-teal-dark: hsl(182 60% 28%);
   --color-brand-ink: hsl(0 0% 6%); /* #0F0F0F header / dark bg */
@@ -37,19 +37,19 @@
   --card-foreground: hsl(0 0% 6%);
   --popover: hsl(0 0% 100%);
   --popover-foreground: hsl(0 0% 6%);
-  --primary: hsl(182 60% 35%);
+  --primary: hsl(182 60% 31%);
   --primary-foreground: hsl(0 0% 100%);
   --secondary: hsl(0 0% 94%);
   --secondary-foreground: hsl(0 0% 20%);
   --muted: hsl(0 0% 93%);
-  --muted-foreground: hsl(0 0% 44%);
-  --accent: hsl(182 60% 35%);
+  --muted-foreground: hsl(0 0% 40%);
+  --accent: hsl(182 60% 31%);
   --accent-foreground: hsl(0 0% 100%);
   --accent-dark: hsl(182 60% 28%);
   --destructive: hsl(0 84.2% 60.2%);
   --border: hsl(0 0% 88%);
   --input: hsl(0 0% 88%);
-  --ring: hsl(182 60% 35%);
+  --ring: hsl(182 60% 31%);
   --chart-1: hsl(182 60% 35%);
   --chart-2: hsl(173 58% 39%);
   --chart-3: hsl(197 37% 24%);
@@ -373,4 +373,30 @@
     border-color: var(--primary);
     color: var(--primary) !important;
   }
+}
+
+/* ---- Polish (taste-skill pass): focus ring, skip link, hero entrance, button press ---- */
+
+/* A clear keyboard ring, shown at once on Tab (not on mouse click). Light on the black header. */
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.site-header :focus-visible, .bg-brand-ink :focus-visible { outline-color: #10c1b2; }
+/* Keep a Tab-focused element clear of the sticky header and the cookie banner when it scrolls into view */
+html { scroll-padding-top: 72px; scroll-padding-bottom: 160px; }
+
+/* Skip link: hidden until Tab reaches it */
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 60; padding: .75rem 1rem; background: #000; color: #fff; border: 2px solid #10c1b2; font: 600 12px/1 var(--font-sans, sans-serif); letter-spacing: .12em; text-transform: uppercase; }
+.skip-link:focus { top: .5rem; }
+
+/* Hero entrance: each [data-enter] block rises in once on load, in --i order */
+@keyframes enter-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+[data-enter] { animation: enter-up .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+/* The drafting progress line fills from zero on load */
+@keyframes fill-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+[data-fill] { transform-origin: left; animation: fill-in 1.4s cubic-bezier(.2,.7,.2,1) .5s both; }
+
+/* Buttons press on click */
+button:not(:disabled):active, a.label.border:active, .newsletter button:active { transform: translateY(1px) scale(.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter], [data-fill] { animation: none; }
 }
