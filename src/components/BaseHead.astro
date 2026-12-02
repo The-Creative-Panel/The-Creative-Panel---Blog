@@ -27,7 +27,8 @@ interface Props {
 
 const { title, description, image, imageAlt, type = 'website', article, noindex = false, schema = [] } = Astro.props;
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
-const gtmId = import.meta.env.PUBLIC_GTM_ID;
+// One or more Tag Manager containers, comma-separated (e.g. "GTM-AAAA,GTM-BBBB")
+const gtmIds = String(import.meta.env.PUBLIC_GTM_ID ?? '').split(',').map((id) => id.trim()).filter((id) => /^GTM-[A-Z0-9]+$/.test(id));
 
 // Canonical: always the production URL with a trailing slash (matches the built folders),
 // so search engines see one URL per page
@@ -119,12 +120,12 @@ const jsonLd = noindex ? null : JSON.stringify(graph(...schema)).replace(/</g, '
 	)
 }
 
-<!-- Google Tag Manager (only once a container ID is configured). The tags themselves
-     (Analytics etc.) are set up in tagmanager.google.com, not here. -->
+<!-- Google Tag Manager (only once a container ID is configured; several load side by side). The tags
+     themselves (Analytics etc.) are set up in tagmanager.google.com, not here. -->
 {
-	gtmId && (
+	gtmIds.length > 0 && (
 		<>
-			<script is:inline define:vars={{ gtmId }}>
+			<script is:inline define:vars={{ gtmIds }}>
 				// Only the live site reports to Analytics: local copies, previews and the design lab
 				// (localhost, workers.dev) would otherwise show up as real visits.
 				if (/(^|\.)joelgreen\.studio$/.test(location.hostname)) {
@@ -132,10 +133,12 @@ const jsonLd = noindex ? null : JSON.stringify(graph(...schema)).replace(/</g, '
 					gtag("js", new Date());
 					// The start event GTM's "All pages" trigger listens for
 					dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-					var s = document.createElement("script");
-					s.async = true;
-					s.src = "https://www.googletagmanager.com/gtm.js?id=" + gtmId;
-					document.head.appendChild(s);
+					gtmIds.forEach(function (gtmId) {
+						var s = document.createElement("script");
+						s.async = true;
+						s.src = "https://www.googletagmanager.com/gtm.js?id=" + gtmId;
+						document.head.appendChild(s);
+					});
 				}
 			</script>
 		</>
